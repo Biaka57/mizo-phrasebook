@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chibai · Mizo phrasebook</title>
+<style>
+body{background:#f8f6ed;color:#163f38;font:17px/1.5 system-ui;margin:6vh auto;padding:0 6%;max-width:680px}
+h1{font: bold 3.5rem Georgia;margin:0}label{display:block;font-weight:bold;margin-top:2rem}
+input{font:inherit;width:100%;box-sizing:border-box;border:1px solid #42766c;border-radius:12px;padding:14px;margin-top:8px}
+article{border-bottom:1px solid #c6d2c9;padding:16px 0}strong{display:block;font: bold 1.35rem Georgia;margin-bottom:4px}
+small,output{color:#49615d}output{display:block;margin-top:14px}
+</style>
+<main>
+<small>MIZO &nbsp; / &nbsp; ENGLISH</small>
+<h1>Chibai</h1>
+<label for="q">Search in either language</label>
+<input type="search" id="q" placeholder="Try hming, tha or hello">
+<output id="status"></output><section id="results"></section>
+</main>
+<script>
+const input=document.querySelector('input'), results=document.querySelector('section');
+let revision=0;
+async function refresh(){
+  const current=++revision;
+  const status=document.querySelector('output');
+  try{
+    const response=await fetch('/api/search?q='+encodeURIComponent(input.value));
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    if(current!==revision)return;
+    results.replaceChildren();
+    status.textContent=data.length ? data.length+' match'+(data.length===1?'':'es') : 'No matches. Try a shorter phrase.';
+    for(const pair of data){
+      const row=document.createElement('article'), title=document.createElement('strong');
+      title.lang='lus';
+      title.textContent=pair.mizo;
+      row.append(title,pair.english);
+      results.append(row);
+    }
+  }catch{
+    if(current===revision){results.replaceChildren();status.textContent='Start the Python server and open http://127.0.0.1:8000';}
+  }
+}
+input.addEventListener('input',refresh);
+refresh();
+</script>
+</html>
