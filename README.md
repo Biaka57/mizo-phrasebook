@@ -12,6 +12,13 @@ Search either language, filter by single words or multi-word expressions, and st
 
 Vocabulary reference for everyday terms: [LearnMizo beginner vocabulary](https://learnmizo.com/culture/common-mizo-words-for-beginners). Spelling and meanings can depend on context. Please suggest corrections with examples.
 
+## Practice and review
+
+Try [a name question](https://biaka57.github.io/mizo-phrasebook/?q=T%C3%BBnge+i+hming%3F). Use **Copy link** to share a lookup. The exact match appears first.
+Choose **Practice results** to study the current search or filter as shuffled cards. Use **Show answer** to reveal each English meaning. To make a personal deck, star entries, clear the search and select **Saved**, then **Practice saved**.
+
+If a translation needs work, choose **Suggest edit**. You can review the text before submitting a public GitHub issue. See the [review guide](CONTRIBUTING.md).
+
 ## Run locally
 
 With Python 3.12 installed, open a terminal in the extracted project folder.

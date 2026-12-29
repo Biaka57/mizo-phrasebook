@@ -34,6 +34,19 @@ footer{border-top:1px solid #d6ddd3;padding:24px 0 40px;font-size:14px;flex-wrap
 #notice{color:#96381d}
 @media(max-width:850px){section{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){section{grid-template-columns:1fr;gap:8px}header{padding:24px 6% 95px}svg.land{height:115px;width:100%}.line{align-items:start;flex-direction:column}article{min-height:95px;padding:15px}input{padding-right:7px}.search{width:94%}button{padding:7px 12px}header p{font-size:14px}}
+
+dialog{width:min(92%,460px);border:none;border-radius:20px;background:#fffefa;color:inherit;text-align:center;padding:24px}
+dialog::backdrop{background:#0c302cd9}
+dialog h2{font: bold 32px Georgia;margin:35px 0 14px}
+#answer{min-height:65px;font-size:21px}
+#next,#study{background:#174c43;color:white}
+#study:disabled{opacity:.5}
+.line{flex-wrap:wrap}
+.review{margin-top:12px;display:flex;align-items:center;gap:16px}
+.review a,.review button{color:#276959;font:600 13px system-ui;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
+article{align-items:flex-start}
+article>div{flex:1}
+article>button{margin:-6px -8px 0 -8px}
 </style>
 <nav><b>Chibai</b><a href="https://github.com/Biaka57/mizo-phrasebook">GitHub ↗</a></nav>
 <main>
@@ -52,8 +65,13 @@ footer{border-top:1px solid #d6ddd3;padding:24px 0 40px;font-size:14px;flex-wrap
 <div><small>MIZO &nbsp; / &nbsp; ENGLISH</small><h1>Phrasebook</h1><p>Try <b>tha</b> for <b>ṭha</b> or <b>tunge</b> for <b>tûnge</b>.</p></div>
 </header>
 <div class="search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search in Mizo or English" placeholder="Search in Mizo or English"></div>
-<div class="line"><div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Words</button><button aria-pressed="false">Phrases</button><button aria-pressed="false">★ Saved</button></div><output>Loading…</output></div>
+<div class="line"><div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Words</button><button aria-pressed="false">Phrases</button><button aria-pressed="false">★ Saved</button></div><output>Loading…</output><button id="study" disabled>Practice results</button></div>
 <p id="notice" role="status"></p><section></section>
+<dialog aria-labelledby="question">
+<div class="line"><small id="step"></small><button id="close">Close</button></div>
+<h2 id="question" lang="lus"></h2><p id="answer" aria-live="polite"></p>
+<button id="next">Show answer</button>
+</dialog>
 <footer><span>Draft translations · Saved entries stay on this device.</span><a href="https://github.com/Biaka57/mizo-phrasebook/issues/new">Suggest a correction ↗</a></footer>
 </main>
 <script>
@@ -62,6 +80,56 @@ const key='mizo-phrasebook:saved';
 let saved=new Set(),rows=[],mode=0;
 try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\p{M}'’?.,!]/gu,'').trim().replace(/\s+/g,' ');
+let results=[],deck=[],position=0;
+const dialog=$('dialog'),study=$('#study'),next=$('#next');
+function present(){
+ $('#step').textContent='CARD '+(position+1)+' OF '+deck.length;
+ $('#question').textContent=deck[position][0];
+ $('#answer').textContent='';
+ next.textContent='Show answer';
+}
+study.onclick=()=>{
+ deck=results.slice();
+ for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [deck[i],deck[j]]=[deck[j],deck[i]];
+ }
+ position=0;
+ present();
+ dialog.showModal();
+ next.focus();
+};
+$('#close').onclick=()=>dialog.close();
+next.onclick=()=>{
+ if(!$('#answer').textContent){
+  $('#answer').textContent=deck[position][1];
+  next.textContent=position===deck.length-1?'Finish':'Next card';
+ }else if(++position===deck.length)dialog.close();
+ else present();
+};
+function reviewTools(m,e){
+ const bar=document.createElement('div'),link=document.createElement('a'),copy=document.createElement('button');
+ bar.className='review';
+ const url=new URL(location.pathname,location.origin);
+ url.searchParams.set('q',m);
+ copy.textContent='Copy link';
+ copy.setAttribute('aria-label','Copy link for '+m);
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(url.href);
+   copy.textContent='Copied!';
+   setTimeout(()=>copy.textContent='Copy link',1800);
+  }catch{window.prompt('Copy this entry link',url.href)}
+ };
+ const issue=new URL('https://github.com/Biaka57/mizo-phrasebook/issues/new');
+ issue.searchParams.set('title','Review translation of '+m);
+ issue.searchParams.set('body',`Current entry — ${m} / ${e}\n${url.href}\n\nSuggested wording\n\nExample and context\n`);
+ link.href=issue.href;
+ link.textContent='Suggest edit ↗';
+ link.setAttribute('aria-label','Suggest edit for '+m+' on GitHub');
+ bar.append(copy,link);
+ return bar;
+}
 function render(){
  const q=fold(input.value);
  const data=rows.filter(([m,e])=>{
@@ -69,11 +137,16 @@ function render(){
   if(mode===1&&phrase||mode===2&&!phrase||mode===3&&!saved.has(m))return false;
   return !input.value.trim()||q&&(fold(m).includes(q)||fold(e).includes(q));
  });
+ const rank=([m,e])=>m===input.value.trim()||e===input.value.trim()?0:fold(m)===q||fold(e)===q?1:2;
+ if(q)data.sort((a,b)=>rank(a)-rank(b));
+ results=data;
+ study.disabled=!data.length;
+ study.textContent=mode===3?'Practice saved':'Practice results';
  list.replaceChildren();
  $('output').textContent=data.length?data.length+(data.length===1?' entry':' entries'):mode===3&&!saved.size?'Tap a star to save an entry.':'No matches. Try another search or filter.';
  for(const [m,e] of data){
   const card=document.createElement('article'),text=document.createElement('div'),title=document.createElement('strong'),star=document.createElement('button');
-  title.textContent=m;title.lang='lus';text.append(title,e);
+  title.textContent=m;title.lang='lus';text.append(title,e,reviewTools(m,e));
   function update(){
    star.textContent=saved.has(m)?'★':'☆';
    star.setAttribute('aria-label','Save '+m);
@@ -90,6 +163,7 @@ function render(){
 }
 fetch('./phrases.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  rows=data;
+ input.value=new URLSearchParams(location.search).get("q")||"";
  input.oninput=render;
  filters.forEach((b,i)=>b.onclick=()=>{mode=i;filters.forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
  render();

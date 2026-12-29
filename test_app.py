@@ -13,6 +13,19 @@ class SearchTests(unittest.TestCase):
         for mz, en in PAIRS:
             self.assertTrue(mz.strip() and en.strip())
 
+    def test_normalized_entries(self):
+        import unicodedata
+        for pair in PAIRS:
+            for value in pair:
+                self.assertEqual(value, " ".join(value.split()))
+                self.assertTrue(unicodedata.is_normalized("NFC", value))
+
+    def test_lookup_every_entry(self):
+        for mz, en in PAIRS:
+            for query in (mz, en):
+                with self.subTest(query=query):
+                    self.assertIn({"mizo": mz, "english": en}, search(query))
+
     def test_english(self):
         self.assertIn("Chibai", [r["mizo"] for r in search(" HELLO ")])
 
