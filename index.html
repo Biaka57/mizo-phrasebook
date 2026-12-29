@@ -1,47 +1,98 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chibai · Mizo phrasebook</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chibai · Mizo–English phrasebook</title>
 <style>
-body{background:#f8f6ed;color:#163f38;font:17px/1.5 system-ui;margin:6vh auto;padding:0 6%;max-width:680px}
-h1{font: bold 3.5rem Georgia;margin:0}label{display:block;font-weight:bold;margin-top:2rem}
-input{font:inherit;width:100%;box-sizing:border-box;border:1px solid #42766c;border-radius:12px;padding:14px;margin-top:8px}
-article{border-bottom:1px solid #c6d2c9;padding:16px 0}strong{display:block;font: bold 1.35rem Georgia;margin-bottom:4px}
-small,output{color:#49615d}output{display:block;margin-top:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ed;color:#143f39;font:16px/1.5 system-ui,sans-serif}
+main,nav{width:min(1040px,92%);margin:auto}
+nav,.line,article,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{height:72px}nav b{font:bold 26px Georgia}nav b:before{content:"◈";color:#bb4c30;margin-right:9px}
+a{color:inherit;text-underline-offset:4px;font-weight:600;font-size:14px}
+header{background:#f1dfbb;position:relative;border-radius:22px;overflow:hidden;padding:42px 5% 56px}
+svg.land{position:absolute;right:0;bottom:0;height:100%;width:65%}
+header div{position:relative}
+small{font-weight:700;letter-spacing:.15em;font-size:11px}
+h1{font:normal clamp(42px,7vw,74px)/1.05 Georgia;margin:8px 0;letter-spacing:-.045em}
+p{margin:0}
+.search{position:relative;width:90%;margin:-30px auto 28px}
+input{width:100%;border:none;border-radius:14px;background:white;box-shadow:0 5px 22px #19372e16;padding:18px 20px 18px 52px;font:inherit;color:inherit}
+.search svg{position:absolute;left:18px;top:18px}
+button{font:inherit;cursor:pointer;border:1px solid #ccd6cc;color:inherit;background:transparent;border-radius:30px;padding:8px 17px;font-size:14px;font-weight:600}
+button[aria-pressed=true]{background:#174c43;color:white;border-color:#174c43}
+button:hover{border-color:currentColor}
+:focus-visible{outline:3px solid #b64a27;outline-offset:2px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+output{color:#506860;font-size:14px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 30px}
+article{border:1px solid #e1e4d9;background:#fffefa;border-radius:15px;padding:20px;min-height:122px;color:#50645f;overflow-wrap:anywhere}
+strong{display:block;font: bold 24px/1.15 Georgia;color:#143f39;margin-bottom:6px}
+article button{border:none;font-size:24px;line-height:1;padding:8px;align-self:flex-start}
+article button[aria-pressed=true]{background:#fff0e4;color:#ab3b1d}
+footer{border-top:1px solid #d6ddd3;padding:24px 0 40px;font-size:14px;flex-wrap:wrap}
+#notice{color:#96381d}
+@media(max-width:850px){section{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){section{grid-template-columns:1fr;gap:8px}header{padding:24px 6% 95px}svg.land{height:115px;width:100%}.line{align-items:start;flex-direction:column}article{min-height:95px;padding:15px}input{padding-right:7px}.search{width:94%}button{padding:7px 12px}header p{font-size:14px}}
 </style>
+<nav><b>Chibai</b><a href="https://github.com/Biaka57/mizo-phrasebook">GitHub ↗</a></nav>
 <main>
-<small>MIZO &nbsp; / &nbsp; ENGLISH</small>
-<h1>Chibai</h1>
-<label for="q">Search in either language</label>
-<input type="search" id="q" placeholder="Try hming, tha or hello">
-<output id="status"></output><section id="results"></section>
+<header>
+<svg class="land" viewBox="0 0 650 260" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="#f1dfbb"/><stop offset=".44" stop-color="#f1dfbb" stop-opacity="0"/></linearGradient></defs>
+<circle cx="479" cy="95" r="53" fill="#e87946"/>
+<path fill="#a6b297" d="M0 192L130 133 230 165 365 87 468 157 623 67 650 77V260H0"/>
+<path fill="#659689" d="M0 188Q90 122 240 191L350 134 440 168 577 99 650 138V260H0"/>
+<path fill="#367469" d="M0 204Q190 152 370 214Q510 149 650 112V260H0"/>
+<path fill="#164f49" d="M0 245L225 177Q300 167 463 213L650 161V260H0"/>
+<path fill="#103d38" d="M275 260Q565 215 650 187V260"/>
+<path fill="none" stroke="#30544a" stroke-width="2.5" d="M346 57q8 -2 15 5q5 -10 14 -11m-66 33q7 -2 12 4q4 -9 12 -9"/>
+<path fill="url(#fade)" d="M0 0H650V260H0Z"/>
+</svg>
+<div><small>MIZO &nbsp; / &nbsp; ENGLISH</small><h1>Phrasebook</h1><p>Try <b>tha</b> for <b>ṭha</b> or <b>tunge</b> for <b>tûnge</b>.</p></div>
+</header>
+<div class="search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search in Mizo or English" placeholder="Search in Mizo or English"></div>
+<div class="line"><div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Words</button><button aria-pressed="false">Phrases</button><button aria-pressed="false">★ Saved</button></div><output>Loading…</output></div>
+<p id="notice" role="status"></p><section></section>
+<footer><span>Draft translations · Saved entries stay on this device.</span><a href="https://github.com/Biaka57/mizo-phrasebook/issues/new">Suggest a correction ↗</a></footer>
 </main>
 <script>
-const input=document.querySelector('input'), results=document.querySelector('section');
-let revision=0;
-async function refresh(){
-  const current=++revision;
-  const status=document.querySelector('output');
-  try{
-    const response=await fetch('/api/search?q='+encodeURIComponent(input.value));
-    if(!response.ok) throw Error();
-    const data=await response.json();
-    if(current!==revision)return;
-    results.replaceChildren();
-    status.textContent=data.length ? data.length+' match'+(data.length===1?'':'es') : 'No matches. Try a shorter phrase.';
-    for(const pair of data){
-      const row=document.createElement('article'), title=document.createElement('strong');
-      title.lang='lus';
-      title.textContent=pair.mizo;
-      row.append(title,pair.english);
-      results.append(row);
-    }
-  }catch{
-    if(current===revision){results.replaceChildren();status.textContent='Start the Python server and open http://127.0.0.1:8000';}
+const $=s=>document.querySelector(s),input=$('input'),list=$('section'),filters=[...document.querySelectorAll('.filters button')];
+const key='mizo-phrasebook:saved';
+let saved=new Set(),rows=[],mode=0;
+try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\p{M}'’?.,!]/gu,'').trim().replace(/\s+/g,' ');
+function render(){
+ const q=fold(input.value);
+ const data=rows.filter(([m,e])=>{
+  const phrase=m.includes(' ');
+  if(mode===1&&phrase||mode===2&&!phrase||mode===3&&!saved.has(m))return false;
+  return !input.value.trim()||q&&(fold(m).includes(q)||fold(e).includes(q));
+ });
+ list.replaceChildren();
+ $('output').textContent=data.length?data.length+(data.length===1?' entry':' entries'):mode===3&&!saved.size?'Tap a star to save an entry.':'No matches. Try another search or filter.';
+ for(const [m,e] of data){
+  const card=document.createElement('article'),text=document.createElement('div'),title=document.createElement('strong'),star=document.createElement('button');
+  title.textContent=m;title.lang='lus';text.append(title,e);
+  function update(){
+   star.textContent=saved.has(m)?'★':'☆';
+   star.setAttribute('aria-label','Save '+m);
+   star.setAttribute('aria-pressed',saved.has(m));
   }
+  update();
+  star.onclick=()=>{
+   if(saved.has(m))saved.delete(m);else saved.add(m);
+   try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{$('#notice').textContent='Storage unavailable. Saved entries last until you reload.'}
+   if(mode===3){render();filters[3].focus()}else update();
+  };
+  card.append(text,star);list.append(card);
+ }
 }
-input.addEventListener('input',refresh);
-refresh();
+fetch('./phrases.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ rows=data;
+ input.oninput=render;
+ filters.forEach((b,i)=>b.onclick=()=>{mode=i;filters.forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+ render();
+}).catch(()=>{$('output').textContent='Could not load phrases. Check your connection and reload.'});
 </script>
 </html>

@@ -33,6 +33,8 @@ class SearchTests(unittest.TestCase):
             worker.start()
             base = "http://127.0.0.1:%s" % server.server_port
             try:
+                with urlopen(base + "/phrases.json") as res:
+                    self.assertEqual(json.load(res), PAIRS)
                 with urlopen(base + "/api/search?q=%E1%B9%ADha") as res:
                     self.assertEqual(json.load(res), search("ṭha"))
                 with urlopen(base) as res:

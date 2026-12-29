@@ -1,11 +1,206 @@
 [
-  ["Chibai", "Hello"],
-  ["I dam ṭha maw?", "How are you?"],
-  ["Aw ka dam e.", "Yes, I'm fine."],
-  ["Kan dam ṭha alawm.", "We're doing well."],
-  ["Tûnge i hming?", "What is your name?"],
-  ["Engtin nge ka koh ang che?", "What should I call you?"],
-  ["Khawi aṭanga lo kal nge i nih a?", "Where did you come from?"],
-  ["I enge nâ a?", "Where does it hurt?"],
-  ["Eng nge i harsatna?", "What problem are you having?"]
+  [
+    "Chibai",
+    "Hello"
+  ],
+  [
+    "I dam ṭha maw?",
+    "How are you?"
+  ],
+  [
+    "Aw ka dam e.",
+    "Yes, I'm fine."
+  ],
+  [
+    "Kan dam ṭha alawm.",
+    "We're doing well."
+  ],
+  [
+    "Tûnge i hming?",
+    "What is your name?"
+  ],
+  [
+    "Engtin nge ka koh ang che?",
+    "What should I call you?"
+  ],
+  [
+    "Khawi aṭanga lo kal nge i nih a?",
+    "Where did you come from?"
+  ],
+  [
+    "Khawi nge i na?",
+    "Where does it hurt?"
+  ],
+  [
+    "Eng nge i harsatna?",
+    "What problem are you having?"
+  ],
+  [
+    "I dam em?",
+    "Are you well?"
+  ],
+  [
+    "Aw ka dam ṭha alawm.",
+    "Yes, I'm doing well."
+  ],
+  [
+    "Ka lawm e.",
+    "Thank you."
+  ],
+  [
+    "Khawngaihin",
+    "Please"
+  ],
+  [
+    "Mangṭha",
+    "Good night"
+  ],
+  [
+    "Aw",
+    "Yes"
+  ],
+  [
+    "Aih",
+    "No"
+  ],
+  [
+    "A ṭha e.",
+    "It's good."
+  ],
+  [
+    "Nu",
+    "Mother"
+  ],
+  [
+    "Pa",
+    "Father"
+  ],
+  [
+    "Fanu",
+    "Daughter"
+  ],
+  [
+    "Fapa",
+    "Son"
+  ],
+  [
+    "Hming",
+    "Name"
+  ],
+  [
+    "Kum",
+    "Year"
+  ],
+  [
+    "In",
+    "House"
+  ],
+  [
+    "Tui",
+    "Water"
+  ],
+  [
+    "Chaw",
+    "Food"
+  ],
+  [
+    "Thingpui",
+    "Tea"
+  ],
+  [
+    "Buh",
+    "Rice grain"
+  ],
+  [
+    "Vawiin",
+    "Today"
+  ],
+  [
+    "Nimin",
+    "Yesterday"
+  ],
+  [
+    "Naktuk",
+    "Tomorrow"
+  ],
+  [
+    "Zing",
+    "Morning"
+  ],
+  [
+    "Zan",
+    "Night"
+  ],
+  [
+    "Ni",
+    "Day"
+  ],
+  [
+    "Thla",
+    "Month"
+  ],
+  [
+    "Kawng",
+    "Road"
+  ],
+  [
+    "Kal",
+    "Go"
+  ],
+  [
+    "Lo kal",
+    "Come"
+  ],
+  [
+    "Vei",
+    "Left"
+  ],
+  [
+    "Ding",
+    "Right"
+  ],
+  [
+    "Man",
+    "Price"
+  ],
+  [
+    "Pakhat",
+    "One"
+  ],
+  [
+    "Pahnih",
+    "Two"
+  ],
+  [
+    "Pathum",
+    "Three"
+  ],
+  [
+    "Pali",
+    "Four"
+  ],
+  [
+    "Panga",
+    "Five"
+  ],
+  [
+    "Paruk",
+    "Six"
+  ],
+  [
+    "Pasarih",
+    "Seven"
+  ],
+  [
+    "Pariat",
+    "Eight"
+  ],
+  [
+    "Pakua",
+    "Nine"
+  ],
+  [
+    "Sawm",
+    "Ten"
+  ]
 ]

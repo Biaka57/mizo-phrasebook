@@ -29,6 +29,9 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/":
             body = (ROOT / "index.html").read_bytes()
             mime = "text/html"
+        elif url.path == "/phrases.json":
+            body = json.dumps(PAIRS, ensure_ascii=False).encode()
+            mime = "application/json"
         elif url.path == "/api/search":
             query = parse_qs(url.query).get("q", [""])[0]
             body = json.dumps(search(query), ensure_ascii=False).encode()

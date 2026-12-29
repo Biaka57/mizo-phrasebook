@@ -2,9 +2,15 @@
 
 Look up short everyday phrases in either language, even without a Mizo keyboard.
 Typing **tunge** finds **Tûnge i hming?** and typing **tha** matches **ṭha**.
-The original spelling stays visible. This starter collection has nine draft
+The original spelling stays visible. This starter collection has 51 draft
 phrase pairs for language practice. It cannot translate arbitrary sentences.
 Native-speaker review is welcome.
+
+## [Open the live phrasebook](https://biaka57.github.io/mizo-phrasebook/)
+
+Search either language, filter by single words or multi-word expressions, and star entries to save them in this browser. GitHub Pages serves the interface and [JSON data](https://biaka57.github.io/mizo-phrasebook/phrases.json). Run Python locally for the search API.
+
+Vocabulary reference for everyday terms: [LearnMizo beginner vocabulary](https://learnmizo.com/culture/common-mizo-words-for-beginners). Spelling and meanings can depend on context. Please suggest corrections with examples.
 
 ## Run locally
 
